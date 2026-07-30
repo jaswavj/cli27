@@ -135,26 +135,19 @@ document.addEventListener("DOMContentLoaded", function () {
     function adjustMobileBottomBar() {
         if (window.innerWidth > 768) {
             document.documentElement.style.removeProperty('--mobile-bottom-offset');
-            document.querySelectorAll('.grp-act').forEach(function (bar) {
+            document.querySelectorAll('.grp-act, .credit-pay-bar').forEach(function (bar) {
                 bar.style.paddingBottom = '';
             });
             return;
         }
-        var bars = document.querySelectorAll('.grp-act');
+        var bars = document.querySelectorAll('.grp-act, .credit-pay-bar');
         if (!bars.length) return;
-
-        var vv = window.visualViewport;
-        var browserOverlap = 0;
-        if (vv) {
-            browserOverlap = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
-        }
 
         var maxBarHeight = 0;
         bars.forEach(function (bar) {
             if (getComputedStyle(bar).position !== 'fixed') return;
-            var pad = Math.max(12, browserOverlap);
-            bar.style.paddingBottom = pad + 'px';
-            maxBarHeight = Math.max(maxBarHeight, bar.offsetHeight + pad);
+            bar.style.paddingBottom = '';
+            maxBarHeight = Math.max(maxBarHeight, bar.offsetHeight);
         });
 
         if (maxBarHeight > 0) {

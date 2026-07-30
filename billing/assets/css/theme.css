@@ -1332,6 +1332,7 @@ body:has(.mst-page) { background: var(--bill-bg); }
     --bill-input-bg:  #f8fafc;
     --bill-red:       #dc2626;
     --bill-green:     #059669;
+    --mobile-browser-gap: 96px;
 }
 
 /* Base */
@@ -1417,18 +1418,201 @@ body:has(.mst-page) { background: var(--bill-bg); }
 .fg-inp.payable { color: var(--bill-red) !important; background: #fff5f5 !important; border-color: var(--bill-red) !important; }
 .fg-inp.amt { color: var(--bill-red); }
 
-/* Mobile: bottom action bar */
+/* Mobile: bottom action bar + iPhone Safari URL bar clearance */
 @media (max-width: 768px) {
     .grp-act {
         background: var(--bill-card);
         border-top-color: var(--bill-border-lt);
-        padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+        padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px) + var(--mobile-browser-gap)) !important;
     }
     .bot-panel {
-        padding-bottom: var(--mobile-bottom-offset, calc(96px + env(safe-area-inset-bottom, 0px))) !important;
+        padding-bottom: var(--mobile-bottom-offset, calc(56px + env(safe-area-inset-bottom, 0px) + var(--mobile-browser-gap))) !important;
+    }
+    .modal-footer {
+        padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px) + var(--mobile-browser-gap)) !important;
     }
     .tbl-panel {
         padding-bottom: calc(4px + env(safe-area-inset-bottom, 0px));
+    }
+}
+
+/* ============================================
+   CREDIT MANAGEMENT — mobile
+   ============================================ */
+.credit-view .credit-pay-bar {
+    margin-top: 10px;
+}
+
+@media (max-width: 768px) {
+    .credit-page .ph-bar {
+        padding: 8px 12px;
+    }
+
+    .credit-page .ph-right {
+        display: none;
+    }
+
+    .credit-page .ph-title {
+        font-size: 16px;
+        white-space: normal;
+    }
+
+    .credit-page .container,
+    .credit-page .container-fluid {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .credit-page .credit-stat-row > [class*="col-"] {
+        flex: 0 0 33.333%;
+        max-width: 33.333%;
+    }
+
+    .credit-page .credit-stat-row .mst-card {
+        padding: 10px 6px !important;
+    }
+
+    .credit-page .credit-stat-row .mst-card .credit-stat-val {
+        font-size: 18px !important;
+    }
+
+    .credit-page .credit-stat-row .mst-card .credit-stat-lbl {
+        font-size: 9px !important;
+        letter-spacing: .4px !important;
+    }
+
+    .credit-page .credit-selected-inner {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 10px;
+    }
+
+    .credit-page .credit-selected-inner .btn {
+        width: 100%;
+        min-height: 44px;
+        font-size: 14px;
+    }
+
+    .credit-page .credit-due-modal {
+        padding: 0 !important;
+        align-items: flex-end !important;
+    }
+
+    .credit-page .credit-due-modal-panel {
+        max-width: 100% !important;
+        max-height: calc(92vh - env(safe-area-inset-bottom, 0px)) !important;
+        border-radius: 14px 14px 0 0 !important;
+        padding-bottom: calc(env(safe-area-inset-bottom, 0px) + var(--mobile-browser-gap)) !important;
+    }
+
+    /* Index search pages — bottom scroll clearance */
+    .credit-page:not(.credit-view) .container {
+        padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px) + var(--mobile-browser-gap)) !important;
+    }
+
+    .credit-page .credit-due-table-wrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .credit-page .credit-due-table-wrap table {
+        min-width: 420px;
+    }
+
+    .credit-view .credit-layout {
+        flex-direction: column !important;
+    }
+
+    .credit-view .credit-layout .right-col {
+        order: -1;
+    }
+
+    .credit-view #rightPanel {
+        position: static !important;
+        top: auto !important;
+    }
+
+    .credit-view .left-col,
+    .credit-view .right-col {
+        flex: none !important;
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .credit-view .pay-inp,
+    .credit-view .pay-sel {
+        font-size: 16px !important;
+        min-height: 44px;
+        height: auto;
+    }
+
+    .credit-view .pay-inp#collectAmount {
+        min-height: 52px;
+        font-size: 20px !important;
+    }
+
+    .credit-view .credit-pay-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 300;
+        background: var(--bill-card);
+        border-top: 2px solid var(--bill-border-lt);
+        box-shadow: 0 -3px 10px rgba(0, 0, 0, .12);
+        padding: 8px 12px;
+        padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px) + var(--mobile-browser-gap)) !important;
+    }
+
+    .credit-view .credit-pay-bar .bb {
+        min-height: 48px;
+        font-size: 15px !important;
+    }
+
+    .credit-view .credit-main-wrap {
+        padding-bottom: var(--mobile-bottom-offset, calc(72px + env(safe-area-inset-bottom, 0px) + var(--mobile-browser-gap))) !important;
+    }
+
+    /* Bootstrap modals on credit pages */
+    .credit-page .modal-dialog {
+        margin-bottom: calc(env(safe-area-inset-bottom, 0px) + var(--mobile-browser-gap));
+    }
+
+    .credit-page .modal-footer {
+        padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px) + var(--mobile-browser-gap)) !important;
+    }
+
+    .credit-page .modal-body {
+        padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .credit-view .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .credit-view .mst-table {
+        min-width: 640px;
+        font-size: 12px !important;
+    }
+
+    .credit-view #billDetailBox {
+        display: none !important;
+    }
+
+    .credit-view .bb-outline {
+        min-height: 40px;
+    }
+}
+
+@media (max-width: 480px) {
+    .credit-page .credit-stat-row > [class*="col-"] {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    .credit-page .credit-stat-row .mst-card .credit-stat-val {
+        font-size: 24px !important;
     }
 }
 
@@ -2028,7 +2212,7 @@ thead.sticky-top th {
     z-index: 1050;
 }
 
-/* Mobile Responsive Styles for Billing */
+/* Mobile Responsive Styles */
 @media (max-width: 768px) {
     .card-body .row {
         margin-bottom: 10px;
@@ -2047,43 +2231,57 @@ thead.sticky-top th {
         -webkit-overflow-scrolling: touch;
     }
     
-    /* Reduce font sizes */
-    body {
-        font-size: 10px;
+    /* Touch-friendly inputs — all pages */
+    .form-control,
+    .form-select {
+        font-size: 16px !important;
+        padding: 10px 12px !important;
+        min-height: 44px;
+        line-height: 1.4;
     }
-    
-    .form-control, .form-select, .btn {
-        font-size: 10px !important;
-        padding: 3px !important; 
+
+    .input-outline input,
+    .input-outline textarea,
+    .input-outline select,
+    .input-outline .form-control,
+    .input-outline .form-select {
+        font-size: 16px !important;
+        padding: 12px 14px !important;
+        min-height: 48px;
     }
-    
-    label {
-        font-size: 10px;
+
+    .input-outline label,
+    .form-label {
+        font-size: 0.82rem !important;
     }
-    
-    /* Button adjustments */
+
+    label:not(.form-check-label):not(.tog-lbl) {
+        font-size: 0.82rem;
+    }
+
+    /* Primary buttons — readable tap targets */
+    .bb,
+    .btn:not(.btn-sm):not(.btn-xs):not(.btn-close):not(.qty-btn):not(.cat-pill):not(.tb-btn) {
+        font-size: 14px !important;
+        padding: 10px 14px !important;
+        min-height: 44px;
+    }
+
     .btn-sm {
         padding: 6px 10px;
         font-size: 12px;
+        min-height: auto;
     }
     
-    /* Table cell widths for mobile */
+    /* Table text on mobile */
     thead th {
-        font-size: 10px;
-        padding: 5px !important;
+        font-size: 11px;
+        padding: 6px !important;
     }
     
     tbody td {
-        font-size: 10px;
-        padding: 5px !important;
-    }
-    
-    /* Adjust input fields */
-    .input-outline input,
-    .input-outline textarea,
-    .input-outline .form-control {
-        padding: 0.45rem 0.75rem;
-        font-size: 0.85rem;
+        font-size: 12px;
+        padding: 6px !important;
     }
     
     /* Make buttons full width on mobile */

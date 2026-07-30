@@ -129,7 +129,7 @@ boolean canPayDue = accBalance > 0.005;
 <head>
     <meta charset="UTF-8">
     <title>Supplier Balance — <%=supName%></title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <%@ include file="/assets/common/head.jsp" %>
     <style>
         .bill-row-link { cursor:pointer; }
@@ -140,12 +140,9 @@ boolean canPayDue = accBalance > 0.005;
         .pay-inp   { height:34px; border:1.5px solid #d1d9e6; border-radius:6px; padding:0 9px; font-size:13px; width:100%; outline:none; }
         .pay-sel   { height:34px; border:1.5px solid #d1d9e6; border-radius:6px; padding:0 7px; font-size:13px; width:100%; outline:none; }
         .pay-inp:focus, .pay-sel:focus { border-color:#6366f1; box-shadow:0 0 0 3px rgba(99,102,241,.15); }
-        @media (max-width:768px) {
-            .left-col, .right-col { width:100% !important; }
-        }
     </style>
 </head>
-<body>
+<body class="credit-page credit-view">
 <jsp:include page="/assets/navbar/navbar.jsp" />
 <%
     request.setAttribute("pageTitle",    supName);
@@ -160,29 +157,29 @@ boolean canPayDue = accBalance > 0.005;
   </a>
 </div>
 
-<div class="container-fluid mt-2 mst-page">
+<div class="container-fluid mt-2 mst-page credit-main-wrap">
 
-  <div class="d-flex gap-3 align-items-start" style="flex-wrap:wrap;">
+  <div class="d-flex gap-3 align-items-start credit-layout" style="flex-wrap:wrap;">
 
     <div class="left-col" style="flex:3;min-width:0;">
 
-      <div class="row g-3 mb-3">
+      <div class="row g-3 mb-3 credit-stat-row">
         <div class="col-4">
           <div class="mst-card p-3 text-center">
-            <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;opacity:.7;">Total Purchases</div>
-            <div style="font-size:26px;font-weight:900;"><%=purchaseList.size()%></div>
+            <div class="credit-stat-lbl" style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;opacity:.7;">Total Purchases</div>
+            <div class="credit-stat-val" style="font-size:26px;font-weight:900;"><%=purchaseList.size()%></div>
           </div>
         </div>
         <div class="col-4">
           <div class="mst-card p-3 text-center">
-            <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;opacity:.7;">Advance</div>
-            <div style="font-size:22px;font-weight:900;color:#16a34a;">&#8377;<%= String.format("%,.2f", accAdvance)%></div>
+            <div class="credit-stat-lbl" style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;opacity:.7;">Advance</div>
+            <div class="credit-stat-val" style="font-size:22px;font-weight:900;color:#16a34a;">&#8377;<%= String.format("%,.2f", accAdvance)%></div>
           </div>
         </div>
         <div class="col-4">
           <div class="mst-card p-3 text-center">
-            <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;opacity:.7;">Account Balance</div>
-            <div style="font-size:22px;font-weight:900;color:<%=accBalance > 0 ? "#dc2626" : "#16a34a"%>;">&#8377;<%= String.format("%,.2f", accBalance)%></div>
+            <div class="credit-stat-lbl" style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;opacity:.7;">Account Balance</div>
+            <div class="credit-stat-val" style="font-size:22px;font-weight:900;color:<%=accBalance > 0 ? "#dc2626" : "#16a34a"%>;">&#8377;<%= String.format("%,.2f", accBalance)%></div>
           </div>
         </div>
       </div>
@@ -337,12 +334,14 @@ boolean canPayDue = accBalance > 0.005;
             <input type="number" id="remainingBalance" class="pay-inp" placeholder="0.00" readonly
                    style="background:#f8fafc;font-weight:700;color:#dc2626;">
           </div>
-
-          <button class="bb bb-primary w-100" onclick="submitPayment()" id="submitBtn" style="height:38px;font-size:13px;">
-            <i class="fa-solid fa-check me-1"></i> <span id="submitBtnLabel">Submit Payment</span>
-          </button>
-          <div id="payError" style="display:none;color:#dc2626;font-size:12px;margin-top:6px;text-align:center;"></div>
         </div>
+      </div>
+
+      <div class="credit-pay-bar grp-act">
+        <button class="bb bb-primary w-100" onclick="submitPayment()" id="submitBtn" style="height:38px;font-size:13px;">
+          <i class="fa-solid fa-check me-1"></i> <span id="submitBtnLabel">Submit Payment</span>
+        </button>
+        <div id="payError" style="display:none;color:#dc2626;font-size:12px;margin-top:6px;text-align:center;"></div>
       </div>
 
     </div>

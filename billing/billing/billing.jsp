@@ -26,7 +26,7 @@ try {
 <head>
     <meta charset="UTF-8">
     <title>Billing</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
     <jsp:include page="/assets/common/head.jsp" />
     <style>
         :root {
@@ -35,6 +35,7 @@ try {
             --pos-gold-glow: rgba(201, 162, 39, .18);
             --pos-gold-soft: rgba(201, 162, 39, .12);
             --pos-gold-badge: rgba(201, 162, 39, .2);
+            --mobile-browser-gap: 96px;
             --pos-green: #16a34a;
             --pos-green-light: #dcfce7;
             --pos-navy: #1e293b;
@@ -719,8 +720,8 @@ try {
                 flex: 1;
                 min-height: 0;
                 overflow: hidden;
-                /* Reserve space for fixed cart bar at bottom */
-                padding-bottom: calc(158px + env(safe-area-inset-bottom, 0px));
+                /* Reserve space for fixed cart bar + iPhone browser URL bar */
+                padding-bottom: calc(158px + env(safe-area-inset-bottom, 0px) + var(--mobile-browser-gap));
             }
             .pos-cart-panel {
                 position: fixed;
@@ -734,6 +735,7 @@ try {
                 border-top: 2px solid var(--pos-border);
                 box-shadow: 0 -6px 24px rgba(15, 23, 42, .16);
                 max-height: none;
+                padding-bottom: calc(env(safe-area-inset-bottom, 0px) + var(--mobile-browser-gap));
             }
             .pos-cart-panel .cart-header {
                 cursor: pointer;
@@ -756,7 +758,7 @@ try {
             }
             .cart-footer {
                 flex-shrink: 0;
-                padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+                padding: 10px 14px 12px;
             }
             .cart-total-row { margin-bottom: 8px; }
             #continueBillBtn {
@@ -764,6 +766,31 @@ try {
                 min-height: 44px;
                 flex-shrink: 0;
             }
+
+            /* Bill checkout modal — clear iPhone browser URL bar */
+            #billCheckoutModal .modal-content {
+                min-height: 100dvh;
+                display: flex;
+                flex-direction: column;
+            }
+            #billCheckoutModal .modal-body {
+                flex: 1;
+                min-height: 0;
+                overflow-y: auto;
+            }
+            #billCheckoutModal .modal-footer.checkout-actions {
+                flex-shrink: 0;
+                padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px) + var(--mobile-browser-gap));
+            }
+            #billCheckoutModal .checkout-actions {
+                justify-content: stretch;
+            }
+            #billCheckoutModal .ck-btn {
+                flex: 1 1 auto;
+                justify-content: center;
+                min-height: 44px;
+            }
+
             #productGrid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
             .checkout-grid, .checkout-grid.cols-3 { grid-template-columns: repeat(2, 1fr); }
         }
@@ -773,13 +800,14 @@ try {
             .pos-toolbar .tb-btn { height: 32px; padding: 0 10px; font-size: 11px; }
             .checkout-grid, .checkout-grid.cols-3 { grid-template-columns: 1fr; }
             .pos-menu-panel {
-                padding-bottom: calc(148px + env(safe-area-inset-bottom, 0px));
+                padding-bottom: calc(148px + env(safe-area-inset-bottom, 0px) + var(--mobile-browser-gap));
             }
             .cart-footer {
                 display: grid;
                 grid-template-columns: 1fr auto;
                 gap: 8px 10px;
                 align-items: center;
+                padding: 10px 14px 12px;
             }
             .cart-total-row {
                 margin-bottom: 0;

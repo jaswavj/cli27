@@ -21,10 +21,10 @@ try {
 <head>
     <meta charset="UTF-8">
     <title>Suppliers Balance</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
     <%@ include file="/assets/common/head.jsp" %>
 </head>
-<body>
+<body class="credit-page">
 <jsp:include page="/assets/navbar/navbar.jsp" />
 <%
     request.setAttribute("pageTitle",    "Suppliers Balance");
@@ -35,23 +35,23 @@ try {
 
 <div class="container mt-4 mst-page" style="max-width:680px;">
 
-  <div class="row g-3 mb-4">
+  <div class="row g-3 mb-4 credit-stat-row">
     <div class="col-4">
       <div class="mst-card p-3 text-center">
-        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;opacity:.7;">Due Suppliers</div>
-        <div style="font-size:28px;font-weight:900;"><%=totalSuppliers%></div>
+        <div class="credit-stat-lbl" style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;opacity:.7;">Due Suppliers</div>
+        <div class="credit-stat-val" style="font-size:28px;font-weight:900;"><%=totalSuppliers%></div>
       </div>
     </div>
     <div class="col-4">
       <div class="mst-card p-3 text-center" onclick="document.getElementById('dueModal').style.display='flex'" style="cursor:pointer;">
-        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;opacity:.7;">Total Due</div>
-        <div style="font-size:22px;font-weight:900;color:<%=totalDue > 0 ? "#dc2626" : "#16a34a"%>;">&#8377;<%=String.format("%,.2f", totalDue)%></div>
+        <div class="credit-stat-lbl" style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;opacity:.7;">Total Due</div>
+        <div class="credit-stat-val" style="font-size:22px;font-weight:900;color:<%=totalDue > 0 ? "#dc2626" : "#16a34a"%>;">&#8377;<%=String.format("%,.2f", totalDue)%></div>
       </div>
     </div>
     <div class="col-4">
       <div class="mst-card p-3 text-center">
-        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;opacity:.7;">Total Advance</div>
-        <div style="font-size:22px;font-weight:900;color:#16a34a;">&#8377;<%=String.format("%,.2f", totalAdvance)%></div>
+        <div class="credit-stat-lbl" style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;opacity:.7;">Total Advance</div>
+        <div class="credit-stat-val" style="font-size:22px;font-weight:900;color:#16a34a;">&#8377;<%=String.format("%,.2f", totalAdvance)%></div>
       </div>
     </div>
   </div>
@@ -75,9 +75,9 @@ try {
                 "></ul>
             </div>
 
-            <div id="selectedSupplierBox" style="display:none;margin-top:18px;
+            <div id="selectedSupplierBox" class="credit-selected-box" style="display:none;margin-top:18px;
                 border:1.5px solid #22c55e;border-radius:8px;padding:14px 16px;background:#f0fdf4;">
-                <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div class="credit-selected-inner" style="display:flex;justify-content:space-between;align-items:center;">
                     <div>
                         <div style="font-weight:700;font-size:15px;" id="selName"></div>
                         <div style="font-size:13px;color:#555;margin-top:2px;" id="selPhone"></div>
@@ -164,8 +164,8 @@ searchInput.addEventListener('keydown', function(e) {
 });
 </script>
 
-<div id="dueModal" style="display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.45);align-items:center;justify-content:center;padding:16px;">
-  <div style="background:#fff;border-radius:12px;width:100%;max-width:560px;max-height:85vh;display:flex;flex-direction:column;box-shadow:0 8px 40px rgba(0,0,0,.22);">
+<div id="dueModal" class="credit-due-modal" style="display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.45);align-items:center;justify-content:center;padding:16px;">
+  <div class="credit-due-modal-panel" style="background:#fff;border-radius:12px;width:100%;max-width:560px;max-height:85vh;display:flex;flex-direction:column;box-shadow:0 8px 40px rgba(0,0,0,.22);">
 
     <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #e5e7eb;">
       <div>
@@ -175,7 +175,7 @@ searchInput.addEventListener('keydown', function(e) {
       <button onclick="document.getElementById('dueModal').style.display='none'" style="border:none;background:none;font-size:20px;cursor:pointer;opacity:.5;line-height:1;">&times;</button>
     </div>
 
-    <div style="overflow-y:auto;flex:1;">
+    <div class="credit-due-table-wrap" style="overflow-y:auto;flex:1;">
       <table style="width:100%;border-collapse:collapse;font-size:13px;">
         <thead>
           <tr style="background:#f8fafc;position:sticky;top:0;">

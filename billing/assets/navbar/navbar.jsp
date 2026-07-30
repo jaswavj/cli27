@@ -114,7 +114,7 @@ for (int i = 0; i < vecPer.size(); i++) {
         </div>
     </div>
     <% } %>
-<% if (permissions.contains(5)) { %>
+<% if (permissions.contains(3)) { %>
     <div class="sidebar-dropdown">
       <a href="#" class="sidebar-item" data-bs-toggle="collapse" data-bs-target="#inventoryMenu">
         <i class="fas fa-warehouse"></i>
@@ -132,7 +132,7 @@ for (int i = 0; i < vecPer.size(); i++) {
         </div>
     </div>
     <% } %>
-<% if (permissions.contains(8)) { %>
+<% if (permissions.contains(4)) { %>
     <div class="sidebar-dropdown">
       <a href="#" class="sidebar-item" data-bs-toggle="collapse" data-bs-target="#statisticsMenu">
         <i class="fas fa-chart-pie"></i>
@@ -157,7 +157,7 @@ for (int i = 0; i < vecPer.size(); i++) {
   <div class="sidebar-menu">
     
 
-    <% if (permissions.contains(3)) { %>
+    <% if (permissions.contains(5)) { %>
     <div class="sidebar-dropdown">
       <a href="#" class="sidebar-item" data-bs-toggle="collapse" data-bs-target="#stockReportMenu">
         <i class="fas fa-chart-bar"></i>
@@ -202,7 +202,7 @@ for (int i = 0; i < vecPer.size(); i++) {
     <% } %>
     
 
-    <% if (permissions.contains(10)) { %>
+    <% if (permissions.contains(7)) { %>
     <div class="sidebar-dropdown">
       <a href="#" class="sidebar-item" data-bs-toggle="collapse" data-bs-target="#chequeMenu">
         <i class="fas fa-money-check-alt"></i>
@@ -221,7 +221,7 @@ for (int i = 0; i < vecPer.size(); i++) {
 
     
     
-    <% if (permissions.contains(4)) { %>
+    <% if (permissions.contains(8)) { %>
     <div class="sidebar-dropdown">
       <a href="#" class="sidebar-item" data-bs-toggle="collapse" data-bs-target="#adminMenu">
         <i class="fas fa-user-shield"></i>
@@ -237,7 +237,7 @@ for (int i = 0; i < vecPer.size(); i++) {
     </div>
     <% } %>
 
-    <% if (permissions.contains(7)) { %>
+    <% if (permissions.contains(9)) { %>
     <div class="sidebar-dropdown">
       <a href="#" class="sidebar-item" data-bs-toggle="collapse" data-bs-target="#adminReportMenu">
         <i class="fas fa-chart-pie"></i>
@@ -256,7 +256,7 @@ for (int i = 0; i < vecPer.size(); i++) {
         </div>
     <% } %>
 
-    <% if (permissions.contains(12)) { %>
+    <% if (permissions.contains(10)) { %>
     <div class="sidebar-dropdown">
       <a href="#" class="sidebar-item" data-bs-toggle="collapse" data-bs-target="#expenseMenu">
         <i class="fas fa-money-bill-wave"></i>
